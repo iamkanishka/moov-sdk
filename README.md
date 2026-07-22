@@ -1,4 +1,4 @@
-# moov-sdk
+# moov-client
 
 A production-grade, zero-runtime-dependency TypeScript SDK for the [Moov](https://moov.io)
 payments API — accounts, transfers, cards, ACH, issuing, wallets, disputes, and 30+ more
@@ -16,19 +16,19 @@ resource areas covering the full API surface.
 - **Automatic retries** — transient failures (429, 5xx, network errors) are retried with
   exponential backoff and full jitter, honoring the API's `Retry-After` hints.
 - **Webhook verification** — constant-time HMAC-SHA512 signature verification via a
-  separate `moov-sdk/webhooks` entry point (keeps `crypto` code out of your main bundle
+  separate `moov-client/webhooks` entry point (keeps `crypto` code out of your main bundle
   unless you need it).
 
 ## Install
 
 ```sh
-npm install moov-sdk
+npm install moov-client
 ```
 
 ## Quick start
 
 ```ts
-import { Moov } from "moov-sdk";
+import { Moov } from "moov-client";
 
 const moov = new Moov({
   publicKey: process.env.MOOV_PUBLIC_KEY!,
@@ -71,7 +71,7 @@ Every method rejects with one of three typed errors:
 | `MoovDecodeError`   | A 2xx response body wasn't valid JSON                              |
 
 ```ts
-import { isNotFound, isValidationError, MoovAPIError } from "moov-sdk";
+import { isNotFound, isValidationError, MoovAPIError } from "moov-client";
 
 try {
   return await moov.accounts.get(accountID);
@@ -126,11 +126,11 @@ await moov.accounts.get(accountID, { signal: controller.signal });
 
 ## Webhooks
 
-Import from the dedicated `moov-sdk/webhooks` entry point so signature-verification code
+Import from the dedicated `moov-client/webhooks` entry point so signature-verification code
 (and its Web Crypto usage) stays out of bundles that don't need it:
 
 ```ts
-import { parseEvent, InvalidSignatureError } from "moov-sdk/webhooks";
+import { parseEvent, InvalidSignatureError } from "moov-client/webhooks";
 
 // Express example — req.headers works directly; for raw bytes/text, pass those instead.
 app.post("/webhooks/moov", express.raw({ type: "application/json" }), async (req, res) => {

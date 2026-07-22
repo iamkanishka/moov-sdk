@@ -1,9 +1,9 @@
 {
-  "name": "moov-sdk",
+  "name": "moov-client",
   "version": "1.0.0",
   "description": "Production-grade, zero-dependency TypeScript SDK for the Moov payments API — accounts, transfers, cards, ACH, issuing, wallets, and more.",
   "license": "MIT",
-  "author": "Moov Financial",
+  "author": "Kansihka Naik",
   "keywords": [
     "moov",
     "payments",
@@ -68,7 +68,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/moovfinancial/moov-sdk.git"
+    "url": "git+https://github.com/moovfinancial/moov-client.git"
   },
   "publishConfig": {
     "access": "public"

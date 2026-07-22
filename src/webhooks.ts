@@ -1,7 +1,7 @@
 /**
  * Moov webhook signature verification and event parsing.
  *
- *   import { parseEvent, InvalidSignatureError } from "moov-sdk/webhooks";
+ *   import { parseEvent, InvalidSignatureError } from "moov-client/webhooks";
  *
  *   const event = await parseEvent(request.headers, rawBody, secret);
  *   switch (event.type) {

@@ -20,7 +20,7 @@ export type { ClientOptions, RequestOptions, Logger, AuthProvider };
 /**
  * MoovClient is the low-level HTTP engine shared by every resource module.
  * Most consumers should construct a {@link Moov} facade instead of using
- * this directly — see `moov-sdk`'s root export.
+ * this directly — see `moov-client`'s root export.
  */
 export class MoovClient {
   private readonly cfg: ResolvedClientConfig;

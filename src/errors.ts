@@ -1,7 +1,7 @@
 /**
  * Public error hierarchy for the Moov SDK.
  *
- *   import { MoovAPIError, isNotFound } from "moov-sdk";
+ *   import { MoovAPIError, isNotFound } from "moov-client";
  *
  *   try {
  *     await moov.accounts.get(accountID);

@@ -1,9 +1,9 @@
 /**
- * moov-sdk — a production-grade, zero-dependency TypeScript SDK for the
+ * moov-client — a production-grade, zero-dependency TypeScript SDK for the
  * Moov payments API: accounts, transfers, cards, ACH, issuing, wallets,
  * and more.
  *
- *   import { Moov } from "moov-sdk";
+ *   import { Moov } from "moov-client";
  *
  *   const moov = new Moov({ publicKey, privateKey, apiVersion: "v2026.04.00" });
  *   const account = await moov.accounts.create({ ... });
@@ -14,7 +14,7 @@
  * Every method returns a Promise that rejects with a {@link MoovAPIError},
  * {@link MoovNetworkError}, or {@link MoovDecodeError} on failure:
  *
- *   import { isNotFound, MoovAPIError } from "moov-sdk";
+ *   import { isNotFound, MoovAPIError } from "moov-client";
  *
  *   try {
  *     await moov.accounts.get(accountID);
@@ -34,9 +34,9 @@
  *
  * # Webhook verification
  *
- * Import from the "moov-sdk/webhooks" sub-path:
+ * Import from the "moov-client/webhooks" sub-path:
  *
- *   import { parseEvent } from "moov-sdk/webhooks";
+ *   import { parseEvent } from "moov-client/webhooks";
  *   const event = await parseEvent(request.headers, rawBody, secret);
  */
 
