@@ -3,7 +3,7 @@
  * @see https://docs.moov.io/api/moov-accounts/accounts/
  */
 
-import { Address, GovernmentID, IndividualName, IndustryCodes, Phone, TaxID } from "../../types";
+import type { Address, GovernmentID, IndividualName, IndustryCodes, Phone, TaxID } from "../../types";
 
 // ============================================================================
 // Enums
